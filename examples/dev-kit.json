@@ -1,0 +1,66 @@
+{
+  "$schema": "https://mekrix.com/schema/build-manifest/v1.json",
+  "destination": {
+    "name": "Ada Lovelace",
+    "line1": "10 Downing Street",
+    "city": "London",
+    "postal_code": "SW1A 2AA",
+    "country": "GB",
+    "email": "ada@example.com"
+  },
+  "title": "Sensor dev kit v1",
+  "optimize": "balanced",
+  "items": [
+    {
+      "domain": "electronics",
+      "process": "pcb",
+      "quantity": 5,
+      "layers": 2,
+      "dimensions_mm": [
+        80,
+        50,
+        1.6
+      ],
+      "finish": "hasl",
+      "file_url": "https://mekrix.com/samples/gerbers.zip"
+    },
+    {
+      "domain": "additive",
+      "process": "fdm",
+      "material": "petg",
+      "quantity": 1,
+      "file_url": "https://mekrix.com/samples/enclosure.stl",
+      "dimensions_mm": [
+        40,
+        30,
+        20
+      ]
+    },
+    {
+      "domain": "print_and_publishing",
+      "product": "saddle_stitch",
+      "size": "A5",
+      "pages": 32,
+      "quantity": 1,
+      "file_url": "https://mekrix.com/samples/manual.pdf",
+      "cover_file_url": "https://mekrix.com/samples/cover.pdf"
+    },
+    {
+      "domain": "packaging_and_kitting",
+      "product": "mailer_box",
+      "finish": "full_colour",
+      "quantity": 30,
+      "dimensions_mm": [
+        250,
+        200,
+        80
+      ],
+      "file_url": "https://mekrix.com/samples/box-dieline.pdf"
+    },
+    {
+      "domain": "packaging_and_kitting",
+      "process": "kitting",
+      "quantity": 1
+    }
+  ]
+}

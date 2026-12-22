@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mekrix.com/schema/build-manifest/v1.json",
+  "title": "Build manifest",
+  "description": "Open, vendor-neutral description of a physical build: what to make (items), where to send it (destination) and how to choose suppliers (optimize). Version 1.0.0. Licensed CC BY 4.0: any tool may emit or accept it. Spec: https://mekrix.com/docs/spec.",
+  "x-spec-version": "1.0.0",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional: this schema URL, so tools can recognise the format."
+    },
+    "items": {
+      "minItems": 1,
+      "maxItems": 25,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "additive",
+              "subtractive_metal",
+              "electronics",
+              "print_and_publishing",
+              "soft_goods_and_merch",
+              "packaging_and_kitting"
+            ]
+          },
+          "process": {
+            "description": "e.g. fdm, sla, mjf, laser_cut, pcb, pcba, book, poster, mailer_box",
+            "type": "string"
+          },
+          "product": {
+            "description": "Product kind for print/merch/packaging, e.g. poster, canvas, mug, tshirt, paperback, mailer_box",
+            "type": "string"
+          },
+          "material": {
+            "type": "string"
+          },
+          "finish": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 100000
+          },
+          "file_id": {
+            "description": "File uploaded via POST /api/v1/files",
+            "type": "string"
+          },
+          "file_url": {
+            "description": "Public HTTPS URL of the design file",
+            "type": "string",
+            "format": "uri"
+          },
+          "cover_file_id": {
+            "type": "string"
+          },
+          "cover_file_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "dimensions_mm": {
+            "description": "Bounding box X,Y,Z in mm (Z = thickness for flat parts)",
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "volume_cm3": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "size": {
+            "description": "Named size, e.g. A4, A3, 12x16in, M, 6x9in",
+            "type": "string"
+          },
+          "pages": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 1200
+          },
+          "layers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "components": {
+            "description": "Placed components per PCBA board",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          },
+          "bends": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "tolerance_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "provider_sku": {
+            "description": "Escape hatch: exact supplier SKU / package id",
+            "type": "string"
+          },
+          "provider": {
+            "description": "Pin a provider id",
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "export_controlled": {
+            "description": "Set true if the design is export-controlled (UK Strategic Export Control Lists, ITAR, EAR other than EAR99) or marked CUI. Such items go to manual review.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "domain",
+          "quantity"
+        ]
+      }
+    },
+    "destination": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "line1": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "line2": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "region": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "postal_code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "country": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "name",
+        "line1",
+        "city",
+        "postal_code",
+        "country"
+      ]
+    },
+    "optimize": {
+      "default": "balanced",
+      "type": "string",
+      "enum": [
+        "cheapest",
+        "fastest",
+        "local_region",
+        "highest_tolerance",
+        "balanced"
+      ]
+    },
+    "region_policy": {
+      "type": "string",
+      "enum": [
+        "global",
+        "uk_only",
+        "uk_eu_only",
+        "us_only"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    }
+  },
+  "required": [
+    "items",
+    "destination"
+  ],
+  "x-vocabulary": {
+    "additive": {
+      "processes": [
+        "fdm",
+        "sla",
+        "mjf",
+        "slm"
+      ],
+      "products": []
+    },
+    "subtractive_metal": {
+      "processes": [
+        "laser_cut",
+        "cnc_milling"
+      ],
+      "products": []
+    },
+    "electronics": {
+      "processes": [
+        "pcb",
+        "pcba"
+      ],
+      "products": []
+    },
+    "print_and_publishing": {
+      "processes": [
+        "book",
+        "photobook"
+      ],
+      "products": [
+        "paperback",
+        "hardcover",
+        "coil_bound",
+        "saddle_stitch",
+        "magazine",
+        "photobook_hardcover",
+        "photobook_softcover"
+      ]
+    },
+    "soft_goods_and_merch": {
+      "processes": [
+        "flat_print",
+        "merch"
+      ],
+      "products": [
+        "poster",
+        "fine_art_print",
+        "photo_print",
+        "canvas",
+        "framed_print",
+        "greeting_card",
+        "sticker",
+        "mug",
+        "tshirt",
+        "hoodie",
+        "tote_bag",
+        "phone_case",
+        "cushion",
+        "calendar",
+        "embroidered_hat"
+      ]
+    },
+    "packaging_and_kitting": {
+      "processes": [
+        "custom_box",
+        "kitting"
+      ],
+      "products": [
+        "mailer_box",
+        "shipping_box",
+        "product_box",
+        "tissue_paper",
+        "sleeve",
+        "kit_assembly"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "$schema": "https://mekrix.com/schema/build-manifest/v1.json",
+      "title": "Bracket, 5 off",
+      "destination": {
+        "name": "Ada Lovelace",
+        "line1": "1 High Street",
+        "city": "London",
+        "postal_code": "SW1A 1AA",
+        "country": "GB"
+      },
+      "items": [
+        {
+          "domain": "additive",
+          "process": "fdm",
+          "material": "petg",
+          "quantity": 5,
+          "file_url": "https://mekrix.com/samples/bracket.stl",
+          "dimensions_mm": [
+            60,
+            40,
+            20
+          ]
+        }
+      ]
+    }
+  ]
+}

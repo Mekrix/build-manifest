@@ -1,0 +1,32 @@
+{
+  "name": "build-manifest",
+  "version": "1.0.0",
+  "description": "Open, vendor-neutral format for describing a physical build (3D prints, CNC, PCBs, books, prints, merch, packaging), with an offline checker.",
+  "type": "module",
+  "main": "./dist/checker.mjs",
+  "types": "./dist/checker.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/checker.d.ts",
+      "default": "./dist/checker.mjs"
+    },
+    "./schema.json": "./schema/build-manifest-v1.json"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "examples",
+    "SPEC.md"
+  ],
+  "license": "MIT",
+  "homepage": "https://mekrix.com/docs/spec",
+  "keywords": [
+    "manufacturing",
+    "json-schema",
+    "3d-printing",
+    "pcb",
+    "print-on-demand",
+    "mcp",
+    "ai-agents"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://mekrix.com/schema/build-manifest/v1.json",
+  "destination": {
+    "name": "Ada Lovelace",
+    "line1": "10 Downing Street",
+    "city": "London",
+    "postal_code": "SW1A 2AA",
+    "country": "GB",
+    "email": "ada@example.com"
+  },
+  "title": "PCB prototype",
+  "optimize": "cheapest",
+  "items": [
+    {
+      "domain": "electronics",
+      "process": "pcb",
+      "material": "fr4",
+      "quantity": 5,
+      "layers": 2,
+      "dimensions_mm": [
+        80,
+        50,
+        1.6
+      ],
+      "finish": "hasl",
+      "file_url": "https://mekrix.com/samples/gerbers.zip"
+    }
+  ]
+}

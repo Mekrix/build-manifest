@@ -1,0 +1,28 @@
+{
+  "$schema": "https://mekrix.com/schema/build-manifest/v1.json",
+  "destination": {
+    "name": "Ada Lovelace",
+    "line1": "10 Downing Street",
+    "city": "London",
+    "postal_code": "SW1A 2AA",
+    "country": "GB",
+    "email": "ada@example.com"
+  },
+  "title": "Brackets",
+  "optimize": "fastest",
+  "items": [
+    {
+      "domain": "subtractive_metal",
+      "process": "laser_cut",
+      "material": "aluminium_5052",
+      "quantity": 4,
+      "dimensions_mm": [
+        120,
+        80,
+        3
+      ],
+      "bends": 2,
+      "file_url": "https://mekrix.com/samples/bracket.svg"
+    }
+  ]
+}
