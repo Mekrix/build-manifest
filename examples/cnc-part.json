@@ -1,0 +1,27 @@
+{
+  "$schema": "https://mekrix.com/schema/build-manifest/v1.json",
+  "destination": {
+    "name": "Ada Lovelace",
+    "line1": "10 Downing Street",
+    "city": "London",
+    "postal_code": "SW1A 2AA",
+    "country": "GB",
+    "email": "ada@example.com"
+  },
+  "title": "Machined mount",
+  "optimize": "cheapest",
+  "items": [
+    {
+      "domain": "subtractive_metal",
+      "process": "cnc_milling",
+      "material": "aluminium_6061",
+      "quantity": 2,
+      "dimensions_mm": [
+        60,
+        40,
+        12
+      ],
+      "file_url": "https://mekrix.com/samples/part.step"
+    }
+  ]
+}

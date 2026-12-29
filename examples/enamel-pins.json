@@ -1,0 +1,23 @@
+{
+  "$schema": "https://mekrix.com/schema/build-manifest/v1.json",
+  "destination": {
+    "name": "Ada Lovelace",
+    "line1": "1 Main Street",
+    "city": "Austin",
+    "region": "TX",
+    "postal_code": "78701",
+    "country": "US"
+  },
+  "title": "Enamel pins",
+  "optimize": "cheapest",
+  "items": [
+    {
+      "domain": "soft_goods_and_merch",
+      "product": "enamel_pin",
+      "size": "1.25in",
+      "color": "Gold",
+      "quantity": 100,
+      "file_url": "https://mekrix.com/samples/artwork.png"
+    }
+  ]
+}

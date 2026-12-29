@@ -1,0 +1,36 @@
+{
+  "$schema": "https://mekrix.com/schema/build-manifest/v1.json",
+  "destination": {
+    "name": "Ada Lovelace",
+    "line1": "10 Downing Street",
+    "city": "London",
+    "postal_code": "SW1A 2AA",
+    "country": "GB",
+    "email": "ada@example.com"
+  },
+  "title": "Welcome pack",
+  "optimize": "balanced",
+  "items": [
+    {
+      "domain": "soft_goods_and_merch",
+      "product": "hoodie",
+      "size": "L",
+      "color": "Black",
+      "quantity": 1,
+      "file_url": "https://mekrix.com/samples/artwork.png"
+    },
+    {
+      "domain": "soft_goods_and_merch",
+      "product": "notebook",
+      "quantity": 1,
+      "file_url": "https://mekrix.com/samples/artwork.png"
+    },
+    {
+      "domain": "soft_goods_and_merch",
+      "product": "sticker",
+      "size": "3x3in",
+      "quantity": 5,
+      "file_url": "https://mekrix.com/samples/artwork.png"
+    }
+  ]
+}

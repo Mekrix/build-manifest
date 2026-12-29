@@ -1,0 +1,22 @@
+{
+  "$schema": "https://mekrix.com/schema/build-manifest/v1.json",
+  "destination": {
+    "name": "Ada Lovelace",
+    "line1": "10 Downing Street",
+    "city": "London",
+    "postal_code": "SW1A 2AA",
+    "country": "GB",
+    "email": "ada@example.com"
+  },
+  "title": "Business cards",
+  "optimize": "cheapest",
+  "items": [
+    {
+      "domain": "print_and_publishing",
+      "process": "business_print",
+      "product": "business_card",
+      "quantity": 250,
+      "file_url": "https://mekrix.com/samples/business-card.pdf"
+    }
+  ]
+}

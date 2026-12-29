@@ -1,0 +1,43 @@
+{
+  "$schema": "https://mekrix.com/schema/build-manifest/v1.json",
+  "destination": {
+    "name": "Ada Lovelace",
+    "line1": "10 Downing Street",
+    "city": "London",
+    "postal_code": "SW1A 2AA",
+    "country": "GB",
+    "email": "ada@example.com"
+  },
+  "title": "Trade show stand",
+  "optimize": "cheapest",
+  "items": [
+    {
+      "domain": "print_and_publishing",
+      "process": "signage",
+      "product": "pop_up_display",
+      "quantity": 1,
+      "file_url": "https://mekrix.com/samples/backdrop.pdf"
+    },
+    {
+      "domain": "print_and_publishing",
+      "process": "signage",
+      "product": "roller_banner",
+      "quantity": 1,
+      "file_url": "https://mekrix.com/samples/banner.pdf"
+    },
+    {
+      "domain": "print_and_publishing",
+      "process": "signage",
+      "product": "table_cover",
+      "quantity": 1,
+      "file_url": "https://mekrix.com/samples/backdrop.pdf"
+    },
+    {
+      "domain": "print_and_publishing",
+      "process": "business_print",
+      "product": "flyer",
+      "quantity": 250,
+      "file_url": "https://mekrix.com/samples/flyer.pdf"
+    }
+  ]
+}

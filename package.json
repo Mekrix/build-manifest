@@ -1,6 +1,6 @@
 {
   "name": "build-manifest",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "description": "Open, vendor-neutral format for describing a physical build (3D prints, CNC, PCBs, books, prints, merch, packaging), with an offline checker.",
   "type": "module",
   "main": "./dist/checker.mjs",

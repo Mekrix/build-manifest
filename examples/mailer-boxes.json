@@ -17,8 +17,8 @@
       "finish": "full_colour",
       "quantity": 100,
       "dimensions_mm": [
-        250,
         200,
+        140,
         80
       ],
       "file_url": "https://mekrix.com/samples/box-dieline.pdf"

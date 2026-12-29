@@ -1,0 +1,29 @@
+{
+  "$schema": "https://mekrix.com/schema/build-manifest/v1.json",
+  "destination": {
+    "name": "Ada Lovelace",
+    "line1": "1 Main Street",
+    "city": "Austin",
+    "region": "TX",
+    "postal_code": "78701",
+    "country": "US"
+  },
+  "title": "Letter",
+  "optimize": "cheapest",
+  "items": [
+    {
+      "domain": "print_and_publishing",
+      "product": "letter",
+      "quantity": 1,
+      "file_url": "https://mekrix.com/samples/letter.pdf",
+      "return_address": {
+        "name": "Grace Hopper",
+        "line1": "1 Example Street",
+        "city": "Arlington",
+        "region": "VA",
+        "postal_code": "22201",
+        "country": "US"
+      }
+    }
+  ]
+}

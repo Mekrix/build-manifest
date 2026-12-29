@@ -1,0 +1,27 @@
+{
+  "$schema": "https://mekrix.com/schema/build-manifest/v1.json",
+  "destination": {
+    "name": "Ada Lovelace",
+    "line1": "10 Downing Street",
+    "city": "London",
+    "postal_code": "SW1A 2AA",
+    "country": "GB",
+    "email": "ada@example.com"
+  },
+  "title": "Beta cases",
+  "optimize": "balanced",
+  "items": [
+    {
+      "domain": "additive",
+      "process": "vacuum_casting",
+      "material": "abs_like",
+      "quantity": 10,
+      "dimensions_mm": [
+        40,
+        30,
+        20
+      ],
+      "file_url": "https://mekrix.com/samples/enclosure.stl"
+    }
+  ]
+}

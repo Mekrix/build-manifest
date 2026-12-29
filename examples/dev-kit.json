@@ -44,23 +44,6 @@
       "quantity": 1,
       "file_url": "https://mekrix.com/samples/manual.pdf",
       "cover_file_url": "https://mekrix.com/samples/cover.pdf"
-    },
-    {
-      "domain": "packaging_and_kitting",
-      "product": "mailer_box",
-      "finish": "full_colour",
-      "quantity": 30,
-      "dimensions_mm": [
-        250,
-        200,
-        80
-      ],
-      "file_url": "https://mekrix.com/samples/box-dieline.pdf"
-    },
-    {
-      "domain": "packaging_and_kitting",
-      "process": "kitting",
-      "quantity": 1
     }
   ]
 }
